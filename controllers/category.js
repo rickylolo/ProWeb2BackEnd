@@ -59,7 +59,7 @@ const Category = {
     const { id } = req.params
     const category = await Categories.findOne({ _id: id })
     if (category) {
-      await category.remove()
+      await category.deleteOne()
     }
     res.sendStatus(204)
   },
