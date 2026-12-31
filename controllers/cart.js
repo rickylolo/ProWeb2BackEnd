@@ -57,11 +57,11 @@ const Cart = {
       if (listId) {
         const list = await Lists.findOne({ _id: listId })
         if (list) {
-          await list.remove()
+          await list.deleteOne()
         }
       }
 
-      await cart.remove()
+      await cart.deleteOne()
 
       res.sendStatus(204)
     } catch (err) {

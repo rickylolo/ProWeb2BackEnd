@@ -5,7 +5,7 @@
 const mongoose = require('mongoose')
 
 mongoose.connect(
-  'mongodb+srv://user:SPt2EjQXKV3iSNxS@proweb2.djh2qpr.mongodb.net/?retryWrites=true&w=majority'
+  process.env.MONGODB_URI
 )
 
 //Modelos
@@ -58,7 +58,7 @@ const eliminar = async () => {
   const user = await User.findOne({ username: 'Prueba' })
   console.log(user)
   if (user) {
-    await user.remove() //Siempre y cuando el recurso exista
+    await user.deleteOne() //Siempre y cuando el recurso exista
   }
 }
 

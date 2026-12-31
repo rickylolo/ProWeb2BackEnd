@@ -33,7 +33,7 @@ app.use('/api', userRoutes)
 mongoose.set('strictQuery', false)
 //Mi conexión mongoose
 mongoose.connect(
-  'mongodb+srv://user:SPt2EjQXKV3iSNxS@proweb2.djh2qpr.mongodb.net/?retryWrites=true&w=majority'
+  process.env.MONGODB_URI
 )
 
 // Cualquier otra ruta que no este definida arroja un status 404 page not found

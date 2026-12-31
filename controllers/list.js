@@ -84,7 +84,7 @@ const list = {
         await user.save()
       }
 
-      await list.remove()
+      await list.deleteOne()
 
       res.sendStatus(204)
     } catch (err) {

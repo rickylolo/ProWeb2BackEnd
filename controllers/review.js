@@ -71,7 +71,7 @@ const review = {
 
       if (review) {
         // Eliminar la reseña de la colección Reviews
-        await review.remove()
+        await review.deleteOne()
 
         // Eliminar la referencia de la reseña en la colección de usuarios (Users)
         await Users.updateOne({ _id: review.user }, { $pull: { reviews: id } })

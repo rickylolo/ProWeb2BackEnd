@@ -7,7 +7,7 @@ const bcrypt = require('bcrypt')
 //Modulo para generar JSON Web Tokens
 const jwt = require('jsonwebtoken')
 
-const signToken = (_id) => jwt.sign({ _id }, 'hola') // Funcion que me genera un JSON Web Token con un id y un string 'secreto'
+const signToken = (_id) => jwt.sign({ _id }, process.env.JWT_SECRET) // Funcion que me genera un JSON Web Token con un id y un string 'secreto'
 
 const User = {
   //------------------------ AQUI TENGO TODAS MIS ACCIONES -----------------------
@@ -197,7 +197,7 @@ const User = {
     const user = await Users.findOne({ _id: id }) // Encuetro por id
     if (user) {
       // Si existe
-      await user.remove() // Se elimina
+      await user.deleteOne() // Se elimina
     }
     res.sendStatus(204)
   },

@@ -118,7 +118,7 @@ const product = {
     const { id } = req.params
     const product = await Products.findOne({ _id: id })
     if (product) {
-      await user.remove()
+      await user.deleteOne()
     }
     res.sendStatus(204)
   },

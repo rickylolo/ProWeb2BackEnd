@@ -5,13 +5,13 @@ function Authentification() {
   const User = require('../models/User')
 
   // Con expressJwt puedo validar mis JSON Web Tokens
-  const expressJwt = require('express-jwt')
+  const { expressjwt: expressJwt } = require('express-jwt')
 
   // ----------------------------------Middlewares-----------------
 
   // Creo mi validador con mi secreto y el algoritmo que se utiliza
   const validateJwt = expressJwt({
-    secret: 'hola',
+    secret: process.env.JWT_SECRET,
     algorithms: ['HS256'],
   })
 
